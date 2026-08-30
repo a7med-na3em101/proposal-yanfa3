@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftCode — منصة الدروس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap">
+
+<style>
+  :root{
+    --paper:#F5F7F6;
+    --paper-2:#EDF2F0;
+    --card:#FFFFFF;
+    --ink:#0E2126;
+    --ink-2:#2E464D;
+    --muted:#63797F;
+    --line:#DFE7E4;
+    --line-soft:#EDF1EF;
+
+    --teal:#0C6B63;
+    --teal-deep:#07463F;
+    --teal-soft:#E4F1EE;
+    --gold:#A87519;
+    --gold-soft:#FBF3E3;
+    --gold-line:#EBDCBB;
+
+    --f-display:"Tajawal","Segoe UI",sans-serif;
+    --f-body:"IBM Plex Sans Arabic","Segoe UI",sans-serif;
+
+    --w:960px;
+    --shadow:0 1px 2px rgba(14,33,38,.04), 0 8px 24px -12px rgba(14,33,38,.14);
+    --shadow-lg:0 2px 4px rgba(14,33,38,.05), 0 24px 48px -20px rgba(14,33,38,.22);
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--f-body);
+    font-weight:400;
+    line-height:1.85;
+    margin:0;
+    direction:rtl;
+    text-align:right;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+
+  /* ============ الترويسة ============ */
+  .masthead{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(1100px 460px at 88% -12%, rgba(12,107,99,.16), transparent 62%),
+      radial-gradient(760px 380px at 8% 6%, rgba(168,117,25,.10), transparent 60%),
+      linear-gradient(178deg,#FFFFFF 0%, var(--paper-2) 58%, var(--paper) 100%);
+    border-bottom:1px solid var(--line);
+    padding:34px 0 0;
+  }
+  .masthead::after{
+    content:"";
+    position:absolute;inset:0;
+    background-image:radial-gradient(rgba(12,107,99,.13) 1px, transparent 1px);
+    background-size:26px 26px;
+    mask-image:linear-gradient(200deg, rgba(0,0,0,.85), transparent 62%);
+    -webkit-mask-image:linear-gradient(200deg, rgba(0,0,0,.85), transparent 62%);
+    pointer-events:none;
+  }
+  .masthead > .wrap{position:relative;z-index:1}
+
+  .brandbar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:18px;flex-wrap:wrap;
+    padding-bottom:44px;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand svg{display:block}
+  .brand .name{
+    font-family:var(--f-display);
+    font-weight:900;
+    font-size:1.32rem;
+    letter-spacing:-.02em;
+    line-height:1.1;
+  }
+  .brand .name em{font-style:normal;color:var(--teal)}
+  .brand .tag{
+    display:block;
+    font-family:var(--f-body);
+    font-size:.7rem;
+    font-weight:500;
+    letter-spacing:.16em;
+    color:var(--muted);
+    margin-top:2px;
+  }
+  .stamp{
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.14em;
+    color:var(--teal-deep);
+    background:rgba(255,255,255,.72);
+    border:1px solid var(--line);
+    border-radius:100px;
+    padding:7px 16px;
+    backdrop-filter:blur(4px);
+  }
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.76rem;font-weight:600;letter-spacing:.16em;
+    color:var(--teal);margin:0 0 18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--teal);opacity:.55;border-radius:2px}
+
+  h1{
+    font-family:var(--f-display);
+    font-weight:900;
+    font-size:clamp(2.1rem,6vw,3.5rem);
+    line-height:1.22;
+    margin:0 0 20px;
+    text-wrap:balance;
+    letter-spacing:-.025em;
+  }
+  h1 .hl{
+    color:var(--teal-deep);
+    background:linear-gradient(180deg,transparent 62%, rgba(168,117,25,.24) 62%);
+    padding:0 .1em;
+  }
+  .lede{
+    font-size:1.1rem;
+    color:var(--ink-2);
+    max-width:60ch;
+    margin:0 0 44px;
+    font-weight:300;
+  }
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    box-shadow:var(--shadow-lg);
+    overflow:hidden;
+    transform:translateY(32px);
+  }
+  .stats > div{padding:40px 22px;border-left:1px solid var(--line-soft)}
+  .stats > div:last-child{border-left:0}
+  .stats .k{
+    font-family:var(--f-display);
+    font-weight:900;
+    font-size:1.6rem;
+    line-height:1.2;
+    color:var(--teal-deep);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-.02em;
+  }
+  .stats .v{font-size:.82rem;color:var(--muted);font-weight:400}
+  @media(max-width:720px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stats > div:nth-child(2){border-left:0}
+    .stats > div:nth-child(-n+2){border-bottom:1px solid var(--line-soft)}
+  }
+
+  main{padding-top:96px;padding-bottom:40px}
+
+  /* ============ الأقسام ============ */
+  section{margin-bottom:74px}
+  .head{margin-bottom:26px}
+  .kicker{
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:10px;
+  }
+  .kicker .n{
+    font-family:var(--f-display);
+    font-weight:800;
+    font-size:.78rem;
+    color:#fff;
+    background:var(--teal);
+    border-radius:6px;
+    padding:3px 9px;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.04em;
+  }
+  .kicker .bar{flex:1;height:1px;background:var(--line)}
+  h2{
+    font-family:var(--f-display);
+    font-weight:800;
+    font-size:clamp(1.4rem,3.4vw,1.85rem);
+    margin:0 0 8px;
+    line-height:1.35;
+    text-wrap:balance;
+    letter-spacing:-.02em;
+  }
+  .sub{color:var(--muted);margin:0;font-weight:300;max-width:64ch;font-size:.98rem}
+  p{margin:0 0 16px;max-width:66ch}
+
+  /* ============ شبكات وبطاقات ============ */
+  .grid{display:grid;gap:18px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.grid-3{grid-template-columns:1fr}}
+  @media(max-width:680px){.grid-2{grid-template-columns:1fr}}
+
+  .card{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:26px 24px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;right:0;left:0;height:3px;
+    background:linear-gradient(90deg,var(--teal),rgba(12,107,99,0));
+    opacity:.85;
+  }
+  .card.gold::before{background:linear-gradient(90deg,var(--gold),rgba(168,117,25,0))}
+  .card h3{
+    font-family:var(--f-display);
+    font-size:1.14rem;
+    font-weight:800;
+    margin:0 0 14px;
+    letter-spacing:-.01em;
+  }
+  .card .role{
+    display:inline-block;
+    font-size:.68rem;
+    letter-spacing:.14em;
+    color:var(--teal);
+    background:var(--teal-soft);
+    border-radius:100px;
+    padding:3px 11px;
+    font-weight:600;
+    margin-bottom:12px;
+  }
+  ul.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  ul.ticks li{
+    position:relative;
+    padding-right:24px;
+    font-size:.945rem;
+    line-height:1.7;
+    color:var(--ink-2);
+  }
+  ul.ticks li::before{
+    content:"";
+    position:absolute;right:2px;top:.6em;
+    width:9px;height:9px;
+    border:2px solid var(--teal);
+    border-left:0;border-top:0;
+    transform:rotate(50deg) scaleX(-1);
+    opacity:.75;
+  }
+
+  .highlight{
+    background:linear-gradient(100deg,var(--teal-soft),rgba(228,241,238,.35));
+    border:1px solid #CBE2DD;
+    border-right:4px solid var(--teal);
+    border-radius:10px;
+    padding:22px 24px;
+    margin:22px 0 0;
+  }
+  .highlight p{margin:0;color:var(--teal-deep);font-size:1rem;max-width:none;line-height:1.9}
+  .highlight strong{font-family:var(--f-display);font-weight:800}
+
+  /* ============ جداول ============ */
+  .tablewrap{
+    overflow-x:auto;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--card);
+    box-shadow:var(--shadow);
+  }
+  table{width:100%;border-collapse:collapse;font-size:.945rem;min-width:540px}
+  th,td{padding:15px 20px;text-align:right;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  thead th{
+    background:linear-gradient(180deg,#F3F7F5,#EDF2F0);
+    font-family:var(--f-display);
+    font-weight:800;
+    font-size:.85rem;
+    color:var(--teal-deep);
+    letter-spacing:.02em;
+    border-bottom:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){background:#FCFDFC}
+  tbody tr:last-child td{border-bottom:0}
+  tbody td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+  td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .yes{
+    display:inline-block;
+    color:var(--teal-deep);
+    background:var(--teal-soft);
+    border-radius:100px;
+    padding:2px 12px;
+    font-weight:600;
+    font-size:.86rem;
+  }
+
+  /* ============ الخط الزمني ============ */
+  .phases{list-style:none;margin:0;padding:0;position:relative}
+  .phases::before{
+    content:"";position:absolute;top:6px;bottom:6px;right:5px;width:2px;
+    background:linear-gradient(180deg,var(--teal),rgba(12,107,99,.18));
+    border-radius:2px;
+  }
+  .phases li{position:relative;padding:0 30px 28px 0}
+  .phases li:last-child{padding-bottom:0}
+  .phases li::before{
+    content:"";position:absolute;right:0;top:10px;
+    width:12px;height:12px;border-radius:50%;
+    background:var(--card);
+    border:3px solid var(--teal);
+    box-shadow:0 0 0 4px var(--paper);
+  }
+  .phases .wk{
+    display:inline-block;
+    font-size:.72rem;letter-spacing:.1em;
+    color:var(--teal);font-weight:600;
+    font-variant-numeric:tabular-nums;
+    background:var(--teal-soft);
+    border-radius:100px;padding:2px 11px;
+  }
+  .phases h4{font-family:var(--f-display);font-size:1.06rem;font-weight:800;margin:8px 0 4px}
+  .phases p{margin:0;color:var(--muted);font-size:.94rem;font-weight:300;max-width:62ch}
+
+  /* ============ السعر ============ */
+  .price-block{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(620px 260px at 92% 0%, rgba(168,117,25,.10), transparent 62%),
+      linear-gradient(180deg,#FFFFFF,#FCFBF7);
+    border:1px solid var(--gold-line);
+    border-radius:14px;
+    padding:40px 34px;
+    box-shadow:var(--shadow-lg);
+    margin-bottom:20px;
+  }
+  .price-block::before{
+    content:"";position:absolute;top:0;right:0;left:0;height:4px;
+    background:linear-gradient(90deg,var(--gold),var(--teal));
+  }
+  .price-label{font-size:.76rem;letter-spacing:.16em;color:var(--muted);font-weight:600;margin:0 0 8px}
+  .price{
+    font-family:var(--f-display);
+    font-weight:900;
+    font-size:clamp(2.8rem,9vw,4.4rem);
+    line-height:1.05;
+    margin:0 0 10px;
+    color:var(--teal-deep);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-.04em;
+  }
+  .price span{font-size:1.15rem;font-weight:600;color:var(--gold);margin-right:12px;letter-spacing:0}
+  .price-note{margin:0;color:var(--ink-2);font-size:.97rem;font-weight:300;max-width:60ch}
+
+  .payments{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
+  @media(max-width:640px){.payments{grid-template-columns:1fr}}
+  .pay{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px 22px;
+    background:var(--card);
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  }
+  .pay .pct{
+    font-family:var(--f-display);font-weight:900;font-size:2rem;
+    color:var(--teal);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.03em;
+  }
+  .pay .body{flex:1;min-width:150px}
+  .pay .amt{font-family:var(--f-display);font-weight:700;font-size:1.08rem;font-variant-numeric:tabular-nums;line-height:1.4}
+  .pay .when{color:var(--muted);font-size:.88rem;font-weight:300;line-height:1.6}
+
+  .note{
+    background:var(--gold-soft);
+    border:1px solid var(--gold-line);
+    border-radius:10px;
+    padding:22px 24px;
+  }
+  .note h3{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:0 0 12px;color:var(--gold)}
+  .note ul{margin:0;padding-right:20px;color:#5B4A2E;font-size:.94rem;line-height:1.95}
+
+  /* ============ الخاتمة ============ */
+  .closing{
+    background:
+      radial-gradient(700px 300px at 10% 0%, rgba(12,107,99,.14), transparent 60%),
+      linear-gradient(160deg,#0E2A28,#07201F);
+    border-radius:14px;
+    padding:44px 36px;
+    color:#E8F0EE;
+    box-shadow:var(--shadow-lg);
+  }
+  .closing h2{color:#fff;margin-bottom:12px}
+  .closing p{color:#B7CBC7;font-weight:300;max-width:58ch;margin:0 0 26px;font-size:1rem}
+  .closing .sign{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    border-top:1px solid rgba(255,255,255,.14);
+    padding-top:22px;
+  }
+  .closing .sign .co{font-family:var(--f-display);font-weight:900;font-size:1.2rem;color:#fff;letter-spacing:-.02em}
+  .closing .sign .co em{font-style:normal;color:#5FBFAF}
+  .closing .sign .val{font-size:.86rem;color:#9BB4B0;letter-spacing:.06em}
+
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:.82rem;
+    font-weight:300;
+    padding:34px 0 60px;
+    letter-spacing:.04em;
+  }
+
+  @media print{
+    body{background:#fff}
+    .masthead{background:#fff;padding-top:16px}
+    .masthead::after{display:none}
+    .stats,.card,.tablewrap,.price-block{box-shadow:none}
+    main{padding-top:70px}
+    section{break-inside:avoid}
+    .closing{background:#0E2A28 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+
+    <div class="brandbar">
+      <div class="brand">
+        <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+          <rect x="1" y="1" width="40" height="40" rx="11" fill="#0C6B63"/>
+          <path d="M16.4 13.6 10.5 21l5.9 7.4" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M25.6 13.6 31.5 21l-5.9 7.4" fill="none" stroke="#E9C878" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22.6 11.4 19.4 30.6" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <div>
+          <div class="name">Soft<em>Code</em></div>
+          <span class="tag">SOFTWARE DEVELOPMENT</span>
+        </div>
+      </div>
+      <div class="stamp">عرض فني ومالي</div>
+    </div>
+
+    <p class="eyebrow">مشروع منصة تعليمية</p>
+    <h1>منصة تعليمية متعددة المدرّسين <span class="hl">بلوحة تحكم كاملة</span></h1>
+    <p class="lede">
+      منصة واحدة يشترك فيها الطالب مع أكثر من مدرّس بحساب واحد، ويدير فيها كل مدرّس محتواه وأرباحه،
+      ويتحكم فيها صاحب المنصة بالكامل من لوحة تحكم مركزية.
+    </p>
+
+    <div class="stats">
+      <div><div class="k">40,000</div><div class="v">جنيه — السعر الإجمالي</div></div>
+      <div><div class="k">10</div><div class="v">أسابيع حتى التسليم</div></div>
+      <div><div class="k">∞</div><div class="v">عدد المدرّسين بلا حد</div></div>
+      <div><div class="k">3</div><div class="v">شهور دعم مجاني</div></div>
+    </div>
+
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="head">
+      <div class="kicker"><span class="n">01</span><span class="bar"></span></div>
+      <h2>الملخص التنفيذي</h2>
+    </div>
+    <p>
+      المطلوب منصة تعليمية تعمل كسوق يجمع بين المدرّسين والطلاب، وليست موقعًا لمدرّس واحد.
+      المنصة تستضيف عددًا غير محدود من المدرّسين، ولكل مدرّس صفحته وكورساته وتسعيره الخاص،
+      والطالب يستطيع الاشتراك مع أكثر من مدرّس في نفس الوقت من حساب واحد ومحفظة واحدة.
+    </p>
+    <p>
+      صاحب المنصة (الأدمن) هو صاحب القرار في كل شيء: يوافق على المدرّسين، يحدد نسبة العمولة لكل مدرّس،
+      يراجع الكورسات قبل النشر، يتابع كل عملية دفع، ويصرف مستحقات المدرّسين — من لوحة تحكم واحدة
+      وبتقارير مالية قابلة للتصدير.
+    </p>
+    <div class="highlight">
+      <p><strong>الفكرة في سطر:</strong> طالب واحد ← حساب واحد ← اشتراكات متعددة مع مدرّسين مختلفين ← تحصيل مركزي ← توزيع أرباح تلقائي بعد خصم عمولة المنصة.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <div class="kicker"><span class="n">02</span><span class="bar"></span></div>
+      <h2>الأدوار الثلاثة داخل المنصة</h2>
+      <p class="sub">كل دور له واجهة ولوحة تحكم مستقلة بصلاحيات محددة.</p>
+    </div>
+    <div class="grid grid-3">
+
+      <div class="card">
+        <span class="role">الدور الأول</span>
+        <h3>الطالب</h3>
+        <ul class="ticks">
+          <li>تسجيل بالموبايل أو البريد مع تفعيل الحساب</li>
+          <li>تصفح المدرّسين حسب المادة والمرحلة الدراسية</li>
+          <li>الاشتراك مع أكثر من مدرّس في وقت واحد</li>
+          <li>صفحة «كورساتي» مقسّمة حسب كل مدرّس</li>
+          <li>مشاهدة الفيديوهات وتحميل الملفات المسموح بها</li>
+          <li>حل الامتحانات والواجبات ورؤية النتيجة</li>
+          <li>متابعة نسبة تقدمه في كل كورس</li>
+          <li>محفظة وسجل مدفوعات وفواتير</li>
+          <li>إشعارات بالحصص الجديدة ومواعيد الامتحانات</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="role">الدور الثاني</span>
+        <h3>المدرّس</h3>
+        <ul class="ticks">
+          <li>صفحة تعريفية بالمدرّس وتقييمات الطلاب</li>
+          <li>إنشاء الكورسات وتقسيمها لوحدات ودروس</li>
+          <li>رفع فيديوهات وملفات PDF وروابط بث مباشر</li>
+          <li>تسعير مرن: اشتراك شهري أو شراء كورس أو حصة</li>
+          <li>بنك أسئلة وامتحانات بتصحيح تلقائي</li>
+          <li>متابعة الطلاب المشتركين ونِسب المشاهدة</li>
+          <li>أكواد خصم خاصة بطلابه</li>
+          <li>محفظة أرباح وطلب سحب المستحقات</li>
+          <li>تقارير حضور وأداء قابلة للتصدير</li>
+        </ul>
+      </div>
+
+      <div class="card gold">
+        <span class="role">الدور الثالث</span>
+        <h3>الأدمن (صاحب المنصة)</h3>
+        <ul class="ticks">
+          <li>تحكم كامل في كل ما سبق</li>
+          <li>قبول أو رفض أو إيقاف أي مدرّس</li>
+          <li>تحديد نسبة عمولة مختلفة لكل مدرّس</li>
+          <li>مراجعة الكورسات قبل ظهورها للطلاب</li>
+          <li>إدارة كل الاشتراكات والمدفوعات</li>
+          <li>صرف مستحقات المدرّسين وتسجيلها</li>
+          <li>تقارير مالية وتشغيلية شاملة</li>
+          <li>إدارة الصفحات والإعلانات والإشعارات</li>
+          <li>مستخدمون إداريون فرعيون بصلاحيات محدودة</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <div class="kicker"><span class="n">03</span><span class="bar"></span></div>
+      <h2>لوحة تحكم الأدمن بالتفصيل</h2>
+      <p class="sub">أهم نقطة في المشروع، ومفصّلة هنا بندًا بندًا حتى تكون المقارنة واضحة.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>القسم</th><th>ما الذي يستطيع الأدمن فعله</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>الرئيسية</td><td>مؤشرات لحظية: عدد الطلاب، عدد المدرّسين، الاشتراكات النشطة، إيراد اليوم والشهر، أكثر الكورسات مبيعًا، آخر العمليات.</td></tr>
+          <tr><td>إدارة المدرّسين</td><td>إضافة مدرّس، مراجعة طلبات الانضمام، تفعيل أو إيقاف، تعديل البيانات، تحديد نسبة العمولة لكل مدرّس على حدة، عرض أرباحه ومستحقاته.</td></tr>
+          <tr><td>إدارة الطلاب</td><td>بحث وفلترة، عرض كل اشتراكات الطالب، إضافة اشتراك يدوي، حظر أو حذف، إعادة تعيين كلمة المرور، تحديد عدد الأجهزة المسموح بها.</td></tr>
+          <tr><td>الكورسات والمحتوى</td><td>عرض كل الكورسات، الموافقة أو الرفض قبل النشر، إخفاء درس أو كورس، إدارة المواد والمراحل الدراسية والتصنيفات.</td></tr>
+          <tr><td>الاشتراكات والمدفوعات</td><td>سجل كامل لكل عملية دفع، تأكيد التحويلات اليدوية (المحافظ الإلكترونية / إنستاباي) بعد مراجعة الإيصال، استرجاع مبلغ، إلغاء اشتراك.</td></tr>
+          <tr><td>المستحقات المالية</td><td>حساب تلقائي لصافي ربح كل مدرّس بعد العمولة، طلبات السحب، تسجيل الصرف، كشف حساب لكل مدرّس.</td></tr>
+          <tr><td>التقارير</td><td>تقارير إيرادات بالفترة الزمنية، تقرير لكل مدرّس، تقرير الكورسات، تقرير الطلاب النشطين — مع تصدير Excel و PDF.</td></tr>
+          <tr><td>التسويق</td><td>أكواد خصم (نسبة أو مبلغ، بتاريخ صلاحية وعدد استخدامات)، بانرات الصفحة الرئيسية، إشعارات عامة للطلاب.</td></tr>
+          <tr><td>الإعدادات</td><td>شعار المنصة والألوان، بيانات التواصل، الصفحات الثابتة (من نحن — الشروط — الخصوصية)، إعدادات بوابة الدفع، نسبة العمولة الافتراضية.</td></tr>
+          <tr><td>الأمان</td><td>مستخدمون إداريون فرعيون بصلاحيات مخصصة، وسجل نشاط (Audit Log) يوضح من قام بأي إجراء ومتى.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <div class="kicker"><span class="n">04</span><span class="bar"></span></div>
+      <h2>نظام الاشتراك والدفع</h2>
+      <p class="sub">النقطة التي تفرق فعليًا بين منصة تعمل بسلاسة ومنصة تُرهق صاحبها كل شهر.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>أنواع الاشتراك</h3>
+        <ul class="ticks">
+          <li>اشتراك شهري مع مدرّس معيّن (تجديد يدوي أو تلقائي)</li>
+          <li>شراء كورس كامل مرة واحدة</li>
+          <li>شراء درس أو حصة منفردة</li>
+          <li>باقة تجريبية أو دروس مجانية للتسويق</li>
+          <li>كود خصم من الأدمن أو من المدرّس</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>طرق التحصيل</h3>
+        <ul class="ticks">
+          <li>بوابة دفع إلكترونية (كارت بنكي / محفظة) — Paymob أو Fawry</li>
+          <li>تحويل يدوي على محفظة أو إنستاباي مع رفع صورة الإيصال ومراجعة الأدمن</li>
+          <li>أكواد شحن (كروت أرقام) للطلاب بدون وسيلة دفع إلكترونية</li>
+          <li>محفظة داخلية للطالب يشحنها ويصرف منها</li>
+          <li>فاتورة إلكترونية لكل عملية</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <div class="kicker"><span class="n">05</span><span class="bar"></span></div>
+      <h2>حماية المحتوى</h2>
+      <p class="sub">لأن أكبر خسارة في أي منصة تعليمية هي تسريب المحتوى بين الطلاب.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>على مستوى الفيديو</h3>
+        <ul class="ticks">
+          <li>استضافة الفيديو على خدمة مشفّرة، وليس رابطًا مباشرًا يُنسخ</li>
+          <li>علامة مائية متحركة باسم الطالب ورقم هاتفه أعلى الفيديو</li>
+          <li>منع التحميل ومنع النسخ من زر الفأرة الأيمن</li>
+          <li>روابط مؤقتة تنتهي صلاحيتها تلقائيًا</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>على مستوى الحساب</h3>
+        <ul class="ticks">
+          <li>تحديد عدد الأجهزة المسموح بها لكل طالب</li>
+          <li>تسجيل خروج تلقائي عند تجاوز الحد</li>
+          <li>رصد الحسابات المشبوهة وتنبيه الأدمن</li>
+          <li>حظر فوري من لوحة التحكم</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <div class="kicker"><span class="n">06</span><span class="bar"></span></div>
+      <h2>المواصفات التقنية</h2>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>البند</th><th>التفاصيل</th></tr></thead>
+        <tbody>
+          <tr><td>الواجهة الأمامية</td><td>واجهة عصرية سريعة، متجاوبة بالكامل مع الموبايل والتابلت، وتدعم العربية من اليمين لليسار</td></tr>
+          <tr><td>الخلفية</td><td>Laravel (PHP) مع قاعدة بيانات MySQL — بنية جاهزة للتوسع وإضافة مدرّسين بلا حد</td></tr>
+          <tr><td>الفيديو</td><td>استضافة متخصصة (Bunny Stream أو ما يعادلها) بتشغيل تكيّفي حسب سرعة الإنترنت</td></tr>
+          <tr><td>الاستضافة</td><td>سيرفر VPS مع شهادة SSL ونسخ احتياطي يومي تلقائي</td></tr>
+          <tr><td>الأداء</td><td>تحمّل مئات المستخدمين المتزامنين، وقابلية الترقية عند النمو</td></tr>
+          <tr><td>الإشعارات</td><td>إشعارات داخل المنصة + بريد إلكتروني (وربط واتساب أو SMS كإضافة اختيارية)</td></tr>
+          <tr><td>لوحة الأدمن</td><td>مستقلة بالكامل عن واجهة الطلاب، بصلاحيات وسجل نشاط</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <div class="kicker"><span class="n">07</span><span class="bar"></span></div>
+      <h2>ما الذي يشمله هذا العرض</h2>
+      <p class="sub">بنود تُستبعد عادةً من العروض الأقل سعرًا وتتحول إلى تكاليف إضافية بعد التعاقد — هنا مشمولة.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>البند</th><th class="num">في هذا العرض</th><th>ملاحظة</th></tr></thead>
+        <tbody>
+          <tr><td>عدد المدرّسين</td><td class="num"><span class="yes">غير محدود</span></td><td>بدون رسوم لكل مدرّس إضافي</td></tr>
+          <tr><td>الاشتراك مع أكثر من مدرّس</td><td class="num"><span class="yes">مشمول</span></td><td>بحساب ومحفظة واحدة</td></tr>
+          <tr><td>لوحة تحكم أدمن كاملة</td><td class="num"><span class="yes">مشمولة</span></td><td>بكل البنود في القسم 03</td></tr>
+          <tr><td>نظام العمولات وتوزيع الأرباح</td><td class="num"><span class="yes">مشمول</span></td><td>نسبة مستقلة لكل مدرّس</td></tr>
+          <tr><td>ربط بوابة دفع إلكترونية</td><td class="num"><span class="yes">مشمول</span></td><td>رسوم البوابة نفسها على صاحب المنصة</td></tr>
+          <tr><td>حماية الفيديو والعلامة المائية</td><td class="num"><span class="yes">مشمولة</span></td><td>باسم الطالب</td></tr>
+          <tr><td>نظام امتحانات وتصحيح تلقائي</td><td class="num"><span class="yes">مشمول</span></td><td>اختيار من متعدد وصح/خطأ</td></tr>
+          <tr><td>تصدير التقارير Excel / PDF</td><td class="num"><span class="yes">مشمول</span></td><td>لكل التقارير المالية والتشغيلية</td></tr>
+          <tr><td>تسليم كود المصدر</td><td class="num"><span class="yes">مشمول</span></td><td>ملكية كاملة للعميل</td></tr>
+          <tr><td>التدريب والتشغيل</td><td class="num"><span class="yes">مشمول</span></td><td>جلستان + دليل استخدام مصوّر</td></tr>
+          <tr><td>الدعم بعد التسليم</td><td class="num"><span class="yes">3 شهور</span></td><td>إصلاح أي خلل مجانًا</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <div class="kicker"><span class="n">08</span><span class="bar"></span></div>
+      <h2>خطة التنفيذ</h2>
+      <p class="sub">10 أسابيع من تاريخ استلام الدفعة الأولى والمواد المطلوبة من العميل.</p>
+    </div>
+    <ol class="phases">
+      <li>
+        <span class="wk">الأسبوع 1</span>
+        <h4>التحليل واعتماد المتطلبات</h4>
+        <p>اجتماع تفصيلي، توثيق كل شاشة وكل دور، واعتماد مستند المتطلبات كمرجع للطرفين.</p>
+      </li>
+      <li>
+        <span class="wk">الأسبوع 2</span>
+        <h4>تصميم الواجهات</h4>
+        <p>تصميم كل الشاشات ومراجعتها قبل بداية البرمجة — مع تعديلين مجانيين على التصميم.</p>
+      </li>
+      <li>
+        <span class="wk">الأسبوع 3 – 4</span>
+        <h4>بناء النواة وحسابات المستخدمين</h4>
+        <p>قاعدة البيانات، التسجيل والدخول، الأدوار والصلاحيات، صفحات المدرّسين.</p>
+      </li>
+      <li>
+        <span class="wk">الأسبوع 5 – 6</span>
+        <h4>الكورسات والمحتوى والاشتراكات</h4>
+        <p>رفع المحتوى، مشغّل الفيديو المحمي، منطق الاشتراك المتعدد، المحفظة.</p>
+      </li>
+      <li>
+        <span class="wk">الأسبوع 7</span>
+        <h4>الدفع والعمولات</h4>
+        <p>ربط بوابة الدفع، التحويلات اليدوية، حساب العمولة والمستحقات.</p>
+      </li>
+      <li>
+        <span class="wk">الأسبوع 8</span>
+        <h4>لوحة تحكم الأدمن والتقارير</h4>
+        <p>كل أقسام لوحة التحكم، التقارير، التصدير، سجل النشاط.</p>
+      </li>
+      <li>
+        <span class="wk">الأسبوع 9</span>
+        <h4>الاختبار والمراجعة</h4>
+        <p>اختبار كامل على كل الأدوار، معالجة الملاحظات، تجربة على بيانات حقيقية.</p>
+      </li>
+      <li>
+        <span class="wk">الأسبوع 10</span>
+        <h4>الرفع والتسليم والتدريب</h4>
+        <p>الرفع على السيرفر، تسليم الكود والبيانات، جلستا تدريب، وبداية فترة الدعم.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="head">
+      <div class="kicker"><span class="n">09</span><span class="bar"></span></div>
+      <h2>المُخرجات عند التسليم</h2>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>تقنيًا</h3>
+        <ul class="ticks">
+          <li>المنصة تعمل على السيرفر ودومين العميل</li>
+          <li>كود المصدر كامل بملكية العميل</li>
+          <li>قاعدة البيانات ونسخة احتياطية</li>
+          <li>بيانات دخول كل الحسابات الإدارية</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>تشغيليًا</h3>
+        <ul class="ticks">
+          <li>دليل استخدام مكتوب وفيديوهات شرح</li>
+          <li>جلستا تدريب أونلاين للفريق</li>
+          <li>3 شهور دعم فني وإصلاح أعطال مجانًا</li>
+          <li>مستند المتطلبات المعتمد</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <div class="kicker"><span class="n">10</span><span class="bar"></span></div>
+      <h2>القيمة المالية</h2>
+      <p class="sub">سعر شامل للمشروع بالكامل بكل البنود المذكورة أعلاه.</p>
+    </div>
+
+    <div class="price-block">
+      <p class="price-label">إجمالي قيمة المشروع</p>
+      <p class="price">40,000 <span>جنيه مصري</span></p>
+      <p class="price-note">شامل التحليل والتصميم والبرمجة والاختبار والرفع والتدريب و3 شهور دعم — بدون رسوم خفية.</p>
+
+      <div class="payments">
+        <div class="pay">
+          <div class="pct">50%</div>
+          <div class="body">
+            <div class="amt">20,000 جنيه</div>
+            <div class="when">عند التعاقد وبدء العمل</div>
+          </div>
+        </div>
+        <div class="pay">
+          <div class="pct">50%</div>
+          <div class="body">
+            <div class="amt">20,000 جنيه</div>
+            <div class="when">عند التسليم النهائي والرفع على السيرفر</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <h3>غير مشمول في السعر</h3>
+      <ul>
+        <li>الاستضافة والدومين ورسوم استضافة الفيديو — تكلفة سنوية تُدفع للمزوّد مباشرة، وتُقدَّر بين 6,000 و12,000 جنيه سنويًا حسب حجم المحتوى.</li>
+        <li>رسوم بوابة الدفع على كل عملية (نسبة تحددها البوابة).</li>
+        <li>إنتاج المحتوى التعليمي أو تصوير الفيديوهات.</li>
+        <li>خدمة الرسائل النصية أو الواتساب — إضافة اختيارية بـ 5,000 جنيه بخلاف رسوم المزوّد.</li>
+        <li>أي تعديلات جوهرية خارج مستند المتطلبات المعتمد تُسعَّر على حدة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="closing">
+      <h2>الخطوة التالية</h2>
+      <p>
+        الموافقة على العرض وتحديد موعد اجتماع التحليل التفصيلي — ومن يومها يبدأ العد التنازلي
+        للأسابيع العشرة حتى تسليم المنصة كاملة وجاهزة للعمل.
+      </p>
+      <div class="sign">
+        <div class="co">Soft<em>Code</em></div>
+        <div class="val">هذا العرض صالح لمدة 14 يومًا من تاريخ إرساله</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>SoftCode — Software Development</footer>
+</body>
+</html>
